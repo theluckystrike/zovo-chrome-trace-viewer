@@ -18,7 +18,7 @@ Chromium DevTools traces, Clang `-ftime-trace` compiler profiles, PyTorch Profil
 - Main table lists every parsed span, paired `B`/`E` duration, async span and counter with thread/process label, duration and risk status.
 - Hot Spans view isolates long main-thread frames, slow template instantiations and heavy categories.
 - Counters & Metadata view shows memory/RSS counter samples, process names and thread labels.
-- Findings view flags long spans above 50ms and 200ms, dominant slow categories, counter spikes, unmatched `B`/`E` duration pairs and secret tokens or credentials inside event `args`.
+- Findings view flags long spans above 50ms and 200ms, dominant slow categories, counter spikes, unpaired `B`/`E` duration events and secret tokens or credentials inside event `args`.
 
 ## The Pro tools, with 1 free try
 
