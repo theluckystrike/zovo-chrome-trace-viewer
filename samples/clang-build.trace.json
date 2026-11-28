@@ -1,0 +1,15 @@
+{
+  "beginningOfTime": 1732760000000000,
+  "traceEvents": [
+    { "ph": "M", "pid": 4120, "tid": 1, "name": "process_name", "args": { "name": "clang-18" } },
+    { "ph": "M", "pid": 4120, "tid": 1, "name": "thread_name", "args": { "name": "MainCompilerThread" } },
+    { "ph": "X", "pid": 4120, "tid": 1, "ts": 1000, "dur": 412500, "cat": "compiler", "name": "Frontend", "args": { "detail": "src/engine/order_book.cpp" } },
+    { "ph": "X", "pid": 4120, "tid": 1, "ts": 15000, "dur": 248000, "cat": "template", "name": "InstantiateClass", "args": { "detail": "std::unordered_map<OrderKey, LevelBook>" } },
+    { "ph": "X", "pid": 4120, "tid": 1, "ts": 280000, "dur": 88400, "cat": "parser", "name": "Source", "args": { "detail": "include/boost/asio.hpp" } },
+    { "ph": "B", "pid": 4120, "tid": 1, "ts": 420000, "cat": "backend", "name": "CodeGenFunction", "args": { "detail": "OrderBook::matchSweep" } },
+    { "ph": "E", "pid": 4120, "tid": 1, "ts": 545000, "cat": "backend", "name": "CodeGenFunction" },
+    { "ph": "C", "pid": 4120, "tid": 1, "ts": 20000, "cat": "memory", "name": "RSS_MB", "args": { "rss": 180 } },
+    { "ph": "C", "pid": 4120, "tid": 1, "ts": 450000, "cat": "memory", "name": "RSS_MB", "args": { "rss": 640 } },
+    { "ph": "X", "pid": 4120, "tid": 1, "ts": 550000, "dur": 12400, "cat": "linker", "name": "EmitObject", "args": { "output": "build/order_book.o" } }
+  ]
+}

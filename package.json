@@ -1,0 +1,287 @@
+{
+  "name": "zovo-chrome-trace-viewer",
+  "displayName": "Chrome Trace & Perf Viewer",
+  "description": "Inspect Chromium, Clang -ftime-trace, PyTorch and Go .trace.json, .chrome-trace, .ftime-trace and .perfetto.json traces offline: long spans, counters and leaks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-chrome-trace-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-chrome-trace-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-chrome-trace-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "chrome-trace",
+    "perfetto",
+    "ftime-trace",
+    "clang",
+    "profiler",
+    "trace",
+    "performance",
+    "pytorch",
+    "v8",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-chrometrace.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-chrometrace.viewer",
+        "displayName": "Chrome Trace & Perf Viewer",
+        "selector": [
+          { "filenamePattern": "*.trace.json" },
+          { "filenamePattern": "*.chrome-trace" },
+          { "filenamePattern": "*.ftime-trace" },
+          { "filenamePattern": "*.perfetto.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoChromeTrace.openWith",
+        "title": "Open in Chrome Trace & Perf Viewer",
+        "category": "Chrome Trace & Perf Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoChromeTrace.openSample",
+        "title": "Open the Sample .trace.json",
+        "category": "Chrome Trace & Perf Viewer"
+      },
+      {
+        "command": "zovoChromeTrace.openWalkthrough",
+        "title": "Get Started",
+        "category": "Chrome Trace & Perf Viewer"
+      },
+      {
+        "command": "zovoChromeTrace.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Chrome Trace & Perf Viewer"
+      },
+      {
+        "command": "zovoChromeTrace.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Chrome Trace & Perf Viewer"
+      },
+      {
+        "command": "zovoChromeTrace.auditChromeTrace",
+        "title": "Audit Chrome trace (Pro, 1 free try)",
+        "category": "Chrome Trace & Perf Viewer"
+      },
+      {
+        "command": "zovoChromeTrace.diffChromeTrace",
+        "title": "Compare two Chrome traces (Pro, 1 free try)",
+        "category": "Chrome Trace & Perf Viewer"
+      },
+      {
+        "command": "zovoChromeTrace.exportChromeTraceInventory",
+        "title": "Export trace inventory (Pro, 1 free try)",
+        "category": "Chrome Trace & Perf Viewer"
+      },
+      {
+        "command": "zovoChromeTrace.zovoPro.auditChromeTrace",
+        "title": "Zovo Pro: Audit Chrome trace"
+      },
+      {
+        "command": "zovoChromeTrace.zovoPro.diffChromeTrace",
+        "title": "Zovo Pro: Compare two Chrome traces"
+      },
+      {
+        "command": "zovoChromeTrace.zovoPro.exportChromeTraceInventory",
+        "title": "Zovo Pro: Export trace inventory"
+      },
+      {
+        "command": "zovoChromeTrace.zovoTitle.auditChromeTrace",
+        "title": "Zovo Pro: Audit Chrome trace"
+      },
+      {
+        "command": "zovoChromeTrace.zovoTitle.diffChromeTrace",
+        "title": "Zovo Pro: Compare two Chrome traces"
+      },
+      {
+        "command": "zovoChromeTrace.zovoTitle.exportChromeTraceInventory",
+        "title": "Zovo Pro: Export trace inventory"
+      },
+      {
+        "command": "zovoChromeTrace.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoChromeTrace.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoChromeTrace.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoChromeTrace.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoChromeTrace.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoChromeTrace.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoChromeTrace.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoChromeTrace.zovoTitle.auditChromeTrace",
+          "when": "activeCustomEditorId == 'zovo-chrometrace.viewer' && config.zovoChromeTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoChromeTrace.zovoTitle.diffChromeTrace",
+          "when": "activeCustomEditorId == 'zovo-chrometrace.viewer' && config.zovoChromeTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoChromeTrace.zovoTitle.exportChromeTraceInventory",
+          "when": "activeCustomEditorId == 'zovo-chrometrace.viewer' && config.zovoChromeTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoChromeTrace.openWith",
+          "when": "resourceFilename =~ /\\.(trace\\.json|chrome-trace|ftime-trace|perfetto\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoChromeTrace.zovoPro.auditChromeTrace",
+          "when": "resourceFilename =~ /\\.(trace\\.json|chrome-trace|ftime-trace|perfetto\\.json)$/i && !explorerResourceIsFolder && config.zovoChromeTrace.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoChromeTrace.zovoPro.diffChromeTrace",
+          "when": "resourceFilename =~ /\\.(trace\\.json|chrome-trace|ftime-trace|perfetto\\.json)$/i && !explorerResourceIsFolder && config.zovoChromeTrace.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoChromeTrace.zovoPro.exportChromeTraceInventory",
+          "when": "resourceFilename =~ /\\.(trace\\.json|chrome-trace|ftime-trace|perfetto\\.json)$/i && !explorerResourceIsFolder && config.zovoChromeTrace.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoChromeTrace.auditChromeTrace", "when": "config.zovoChromeTrace.showProTools" },
+        { "command": "zovoChromeTrace.diffChromeTrace", "when": "config.zovoChromeTrace.showProTools" },
+        { "command": "zovoChromeTrace.exportChromeTraceInventory", "when": "config.zovoChromeTrace.showProTools" },
+        { "command": "zovoChromeTrace.zovoPro.auditChromeTrace", "when": "false" },
+        { "command": "zovoChromeTrace.zovoPro.diffChromeTrace", "when": "false" },
+        { "command": "zovoChromeTrace.zovoPro.exportChromeTraceInventory", "when": "false" },
+        { "command": "zovoChromeTrace.zovoTitle.auditChromeTrace", "when": "false" },
+        { "command": "zovoChromeTrace.zovoTitle.diffChromeTrace", "when": "false" },
+        { "command": "zovoChromeTrace.zovoTitle.exportChromeTraceInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Chrome Trace & Perf Viewer",
+      "properties": {
+        "zovoChromeTrace.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Chrome Trace and Perfetto JSON files up to this size open in Chrome Trace & Perf Viewer."
+        },
+        "zovoChromeTrace.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed trace spans, counters and findings shown on one page."
+        },
+        "zovoChromeTrace.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (trace audit, trace diff and report export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoChromeTrace.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Chrome trace files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoChromeTrace.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.chrometrace.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoChromeTrace.start",
+        "title": "Get started with Chrome Trace & Perf Viewer",
+        "description": "Inspect .trace.json, .chrome-trace, .ftime-trace and .perfetto.json files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Chrome trace file",
+            "description": "Click any .trace.json, .chrome-trace, .ftime-trace or .perfetto.json file in the Explorer, or run Open in Chrome Trace & Perf Viewer.\n[Open the sample .trace.json](command:zovoChromeTrace.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .trace.json file open in the viewer showing hot spans, categories, counters and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoChromeTrace.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

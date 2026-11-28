@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "traceEvents": [
+    { "ph": "M", "pid": 8821, "tid": 10, "name": "process_name", "args": { "name": "python-train" } },
+    { "ph": "M", "pid": 8821, "tid": 10, "name": "thread_name", "args": { "name": "ForwardPass" } },
+    { "ph": "X", "pid": 8821, "tid": 10, "ts": 10000, "dur": 265000, "cat": "cpu_op", "name": "aten::matmul", "args": { "input_dims": "4096x4096" } },
+    { "ph": "X", "pid": 8821, "tid": 10, "ts": 280000, "dur": 62000, "cat": "cpu_op", "name": "aten::layer_norm", "args": { "dtype": "bfloat16" } },
+    { "ph": "C", "pid": 8821, "tid": 10, "ts": 10000, "cat": "memory", "name": "VRAM_MB", "args": { "allocated": 4096 } },
+    { "ph": "C", "pid": 8821, "tid": 10, "ts": 290000, "cat": "memory", "name": "VRAM_MB", "args": { "allocated": 9216 } }
+  ]
+}
